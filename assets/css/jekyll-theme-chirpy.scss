@@ -8,3 +8,23 @@
 ';
 
 /* append your custom style below */
+
+.short-qa .short-qa-question {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+
+  a:not(:hover, :focus-visible) {
+    color: var(--heading-color);
+    border-bottom: 0;
+  }
+}
+
+.short-qa-answer > :last-child {
+  margin-bottom: 0;
+}
+
+.short-qa-entry + .short-qa-entry {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--tag-border);
+}

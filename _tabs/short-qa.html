@@ -1,0 +1,21 @@
+---
+title: 짧은 질답
+icon: far fa-circle-question
+order: 0
+permalink: /short-qa/
+---
+
+{% assign questions = site.categories['짧은 질답'] %}
+
+<div class="short-qa">
+  {% for post in questions %}
+    <section class="short-qa-entry">
+      <h2 class="short-qa-question">
+        <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </h2>
+      <div class="short-qa-answer">
+        {{ post.content }}
+      </div>
+    </section>
+  {% endfor %}
+</div>
