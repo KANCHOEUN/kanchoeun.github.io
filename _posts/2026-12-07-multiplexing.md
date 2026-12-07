@@ -8,7 +8,7 @@ tags: ["Multiplexing","OS","Network","CPU","I/O","Redis","TCP","HTTP/2"]
 pin: false
 ---
 
-여러 기술을 학습하면서 Multiplexing(다중화)이라는 용어를 자주 접했다. <br/>
+여러 기술을 학습하면서 <b>`Multiplexing` </b>이라는 용어를 자주 접했다. <br/>
 다양한 분야에서 사용되는 개념인 만큼, 한 번쯤 정리할 필요성을 느꼈다.
 
 이번 글에서는 서로 다른 분야에서 활용되는 Multiplexing을 살펴보고, 각 기술의 공통점을 찾아보고자 한다.
@@ -30,7 +30,8 @@ Multiplexing의 개념을 이해하기 위해 먼저 용어의 의미부터 살�
 
 이를 종합하면 <b>여러 대상을 겹친 상태로 변화시키는 것</b>으로 해석할 수 있다.
 
-그렇다면 기술적인 의미에서 다중화는 어떤 상태로의 변화를 의미할까?
+
+### 기술적 의미의 Multiplexing이란?
 
 영영 사전을 살펴보면, 통신 분야에서의 Multiplex를 다음과 같이 정의한다.
 
@@ -45,7 +46,7 @@ Multiplexing의 개념을 이해하기 위해 먼저 용어의 의미부터 살�
 
 <br/>
 
-## 운영체제
+## ⚙️ 운영체제
 
 운영체제의 주요 역할 중 하나는 <b>한정된 시스템 자원을 효율적으로 관리하고 할당하는 것</b>이다. 이러한 역할을 수행하는 과정에서 Multiplexing이라는 개념이 등장한다.
 
@@ -76,14 +77,14 @@ Blocking I/O 방식에서는 데이터를 읽을 수 있을 때까지 호출한 
 
 그렇다면 읽기 연산을 수행하기 전에 <b>어떤 소켓에서 대기 없이 읽기 연산을 수행할 수 있는지 확인</b>할 수는 없을까?
 
+<img src="/assets/img/posts/multiplexing-io-multiplexing-comparison.svg" alt="하나의 스레드에서 여러 소켓의 I/O를 처리하는 방식 비교" width="700" height="330">
+_하나의 스레드에서 여러 소켓의 I/O를 처리하는 방식 비교_
+
 스레드는 특정 소켓에 대해 곧바로 읽기 연산을 수행하는 대신, 운영체제에 <u>여러 소켓의 I/O 준비 상태(Readiness)</u>를 확인하도록 요청한다.
 
 운영체제는 스레드가 지정한 I/O 대상의 준비 상태를 감시하고, 어떤 대상이 준비되었는지 알려준다. 스레드는 이를 바탕으로 준비된 대상에 대해 I/O 연산을 수행한다.
 
 이처럼 <b>여러 I/O 대상의 준비 상태를 함께 감시</b>할 수 있도록 하는 기술을 <b>I/O Multiplexing</b>이라 한다.
-
-<img src="/assets/img/posts/multiplexing-io-multiplexing-comparison.svg" alt="하나의 스레드에서 여러 소켓의 I/O를 처리하는 방식 비교" width="700" height="330">
-_하나의 스레드에서 여러 소켓의 I/O를 처리하는 방식 비교_
 
 > <b>I/O 대상의 식별</b>
 >
@@ -98,7 +99,7 @@ I/O Multiplexing은 일반적으로 Non-blocking I/O와 함께 사용한다. 준
 
 <br/>
 
-#### Redis에서의 I/O Multiplexing
+#### <b>Redis에서의 I/O Multiplexing</b>
 
 I/O Multiplexing을 활용하는 대표적인 사례로 Redis가 있다.
 
@@ -127,13 +128,13 @@ Redis 공식 문서에서 클라이언트 연결 처리 방식을 살펴보면 �
 
 <br/>
 
-## 네트워크
+## 🌐 네트워크
 
 앞에서는 운영체제에서 CPU와 I/O 자원을 효율적으로 활용하기 위한 Multiplexing을 살펴봤다.
 
 네트워크에서는 어떤 문제를 해결하기 위해 Multiplexing을 활용하고 있을까?
 
-### 1️⃣ Transport Layer Multiplexing & Demultiplexing
+### 1️⃣ Transport Layer에서의 Multiplexing & Demultiplexing
 
 네트워크 통신에서 IP 주소를 통해 어느 호스트와 통신할 것인지 식별할 수 있다. 그렇다면 하나의 호스트에서 <b>여러 애플리케이션이 동시에 네트워크 통신을 수행</b>할 때, 어떻게 각각의 통신을 구분할 수 있을까?
 
@@ -169,7 +170,7 @@ TCP의 초기 표준 문서인 [RFC 793 — Multiplexing](https://datatracker.ie
 
 수신 측의 TCP는 이러한 네 가지 정보의 조합을 바탕으로 수신한 데이터가 어느 연결에 속하는지 판단하고, 해당 연결에 대응하는 소켓으로 데이터를 전달한다.
 
-### 2️⃣ Application Layer Multiplexing - HTTP/2
+### 2️⃣ Application Layer에서의 Multiplexing - HTTP/2
 
 지금까지 전송 계층에서 여러 소켓의 데이터를 다중화하고, 수신한 데이터를 각 소켓으로 역다중화하는 과정을 살펴봤다. 그렇다면 응용 계층(Application Layer)에서는 어떻게 <b>하나의 TCP 연결을 통해 여러 HTTP 요청/응답을 구분</b>하며 주고받을 수 있을까?
 
